@@ -1,0 +1,68 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PM Awas Yojana Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">PM Awas Yojana</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#apply">Apply</a></li>
+            <li><a href="#status">Status</a></li>
+            <li><a href="#login">Login</a></li>
+        </ul>
+    </nav>
+    <section id="home" class="hero">
+        <h1>Housing for All</h1>
+        <p>Apply for affordable housing subsidy. Fee: ₹150</p>
+        <button onclick="showForm()">Start Application</button>
+    </section>
+    <section id="form-section" class="hidden">
+        <form id="pmay-form">
+            <h2>Step 1: Personal Details</h2>
+            <input type="text" placeholder="Full Name" required>
+            <input type="number" placeholder="Aadhaar Number" required>
+            <!-- Add more fields: DOB, Mobile, Income, Address, Bank IFSC -->
+            <h2>Step 4: Pay ₹150 Fee</h2>
+            <button type="button" onclick="simulatePayment()">Pay ₹150</button>
+            <button type="submit">Submit Application</button>
+        </form>
+    </section>
+    <script src="script.js"></script>
+</body>
+</html><style>body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; }
+.navbar { background: #0f5a93; color: white; padding: 1rem; display: flex; justify-content: space-between; }
+.hero { text-align: center; padding: 5rem; background: linear-gradient(to right, #007bff, #00bfff); color: white; }
+.hidden { display: none; }
+#pmay-form { max-width: 600px; margin: 2rem auto; padding: 2rem; background: white; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+input, button { width: 100%; padding: 1rem; margin: 0.5rem 0; border: 1px solid #ddd; border-radius: 4px; }
+button { background: #28a745; color: white; cursor: pointer; }
+@media (max-width: 768px) { .navbar { flex-direction: column; } }</style><script>function showForm() {
+    document.getElementById('form-section').classList.remove('hidden');
+    document.getElementById('home').style.display = 'none';
+}
+
+function simulatePayment() {
+    if (confirm('Pay ₹150 via UPI?')) {
+        alert('Payment successful! OTP: 123456. Application proceeding.');
+        // Simulate backend: Store form data in localStorage
+        document.getElementById('pmay-form').submit();
+    }
+}
+
+document.getElementById('pmay-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('Application submitted! Track status with Aadhaar.');
+    // Redirect to dashboard
+    window.location.href = 'dashboard.html'; // Create separate page
+});
+
+// Form validation
+const form = document.getElementById('pmay-form');
+form.addEventListener('input', function() {
+    // Aadhaar 12-digit check, etc.
+});</script>
